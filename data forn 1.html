@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Form</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6C63FF;
+      --error: #FF4F4F;
+      --success: #4CAF50;
+      --bg: #f4f6f8;
+      --text: #333;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      background-color: aqua;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(5,10,10,0.5);
+      width: 120%;
+      max-width: 400px;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: var(--primary);
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      transition: border-color 0.3s;
+
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .error-message {
+      color: var(--error);
+      font-size: 0.9em;
+      margin-top: -12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .success-message {
+      color: var(--success);
+      font-size: 1em;
+      text-align: center;
+      margin-top: 10px;
+      display: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition:background 0.3s;
+    }  
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Register Form</h2>
+    <form id="modernForm" onsubmit="return validateForm()">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your name"/>
+      <div id="nameError" class="error-message">Please enter your name.</div>
+
+      <label for="email">Email</label>
+      <input type="text" id="email" placeholder="Enter your Email"/>
+      <div id="emailError" class="error-message">Please enter a valid email.</div>
+
+      <label for="age">Age</label>
+      <input type="number" id="age"placeholder="Enter your age" />
+      <div id="ageError" class="error-message">Enter a valid age between 1 and 120.</div>
+
+      <button type="submit">Submit</button>
+      <div id="successMsg" class="success-message">Form submitted successfully!</div>
+    </form>
+  </div>
+
+  <script>
+    function validateForm() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const age = document.getElementById("age").value.trim();
+
+      const nameError = document.getElementById("nameError");
+      const emailError = document.getElementById("emailError");
+      const ageError = document.getElementById("ageError");
+      const successMsg = document.getElementById("successMsg");
+
+      let isValid = true;
+
+      // Reset messages
+      nameError.style.display = "none";
+      emailError.style.display = "none";
+      ageError.style.display = "none";
+      successMsg.style.display = "none";
+
+      // Name validation
+      if (!name) {
+        nameError.style.display = "block";
+        isValid = false;
+      }
+
+      // Email validation
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        emailError.style.display = "block";
+        isValid = false;
+      }
+
+      // Age validation
+      const ageNum = parseInt(age);
+      if (isNaN(ageNum) || ageNum < 1 || ageNum > 120) {
+        ageError.style.display = "block";
+        isValid = false;
+      }
+
+      // Success
+      if (isValid) {
+        successMsg.style.display = "block";
+      }
+
+      return false; // Prevent actual form submission for demo
+    }
+  </script>
+
+</body>
+</html>
